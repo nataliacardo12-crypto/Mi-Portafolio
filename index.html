@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Natalia Cardona</title>
+
+  <style>
+    :root {
+      --rosa-fondo: #FCEEF2;
+      --rosa-claro: #F4C5D4;
+      --rosa-medio: #B87991;
+      --rosa-oscuro: #75465B;
+      --blanco: #FFFFFF;
+      --texto: #49343D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--rosa-fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--rosa-oscuro);
+      color: var(--blanco);
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--rosa-claro);
+    }
+
+    .download-btn,
+    .upload-label {
+      display: inline-block;
+      background: var(--rosa-claro);
+      color: var(--rosa-oscuro);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .download-btn:hover,
+    .upload-label:hover {
+      background: var(--blanco);
+    }
+
+    .hero {
+      padding: 70px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 45px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #FCEEF2, #F8DCE6);
+    }
+
+    .hero-content {
+      max-width: 620px;
+    }
+
+    .hero h1 {
+      color: var(--rosa-oscuro);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+
+    .photo-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .profile-photo {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 7px solid var(--blanco);
+      box-shadow: 0 8px 25px rgba(117, 70, 91, 0.18);
+      background: var(--rosa-claro);
+    }
+
+    #photo-upload {
+      display: none;
+    }
+
+    .button-link {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 25px;
+      background: var(--rosa-oscuro);
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .button-link:hover {
+      background: var(--rosa-medio);
+    }
+
+    section {
+      padding: 55px 7%;
+    }
+
+    .section-title {
+      color: var(--rosa-oscuro);
+      font-size: 2rem;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 5px 18px rgba(117, 70, 91, 0.08);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card h3 {
+      color: var(--rosa-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .certificate-grid,
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .certificate-grid .card,
+    .two-columns .card {
+      width: 100%;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      list-style: none;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skills-list li {
+      background: var(--rosa-claro);
+      color: var(--rosa-oscuro);
+      padding: 10px 18px;
+      border-radius: 22px;
+      font-weight: bold;
+    }
+
+    .social-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--rosa-oscuro);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 7%;
+      background: var(--rosa-oscuro);
+      color: var(--blanco);
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 45px;
+      }
+
+      .profile-photo {
+        width: 210px;
+        height: 210px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 1.5cm;
+      }
+
+      header nav,
+      .download-btn,
+      .upload-label,
+      .button-link {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+        color: #222;
+      }
+
+      header,
+      footer {
+        background: white;
+        color: #222;
+      }
+
+      section,
+      .hero {
+        padding: 25px 0;
+        break-inside: avoid;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Natalia Cardona</div>
+
+    <nav aria-label="Navegación principal">
+      <a href="#perfil">Perfil</a>
+      <a href="#formacion">Formación</a>
+      <a href="#certificados">Certificados</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Mis proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <button class="download-btn" onclick="descargarPDF()">
+      ↓ Descargar portafolio PDF
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Hola, soy Natalia Cardona</h1>
+        <p>
+          Estudiante de Administración Tecnológica, con interés en la gestión
+          del conocimiento, la tecnología y la innovación.
+        </p>
+        <a class="button-link" href="#contacto">Conoce más sobre mí</a>
+      </div>
+
+      <div class="photo-area">
+        <img
+          id="profile-photo"
+          src="https://placehold.co/250x250/F4C5D4/75465B?text=Tu+foto"
+          alt="Fotografía de Natalia Cardona"
+          class="profile-photo"
+        >
+
+        <label for="photo-upload" class="upload-label">
+          Cargar foto de presentación
+        </label>
+        <input
+          type="file"
+          id="photo-upload"
+          accept="image/*"
+          aria-label="Seleccionar foto de presentación"
+        >
+      </div>
+    </section>
+
+    <section id="perfil">
+      <h2 class="section-title">Perfil profesional</h2>
+      <div class="card">
+        <p>
+          Estudiante de sexto semestre de la institución universitaria ITM,
+          ciudadano global que cuenta con formación integral, con cualidades
+          éticas y de autonomía para su desarrollo profesional, con capacidad
+          para planear, organizar, dirigir, controlar y evaluar los procesos
+          de gestión del conocimiento, tecnología e innovación, alineándolos
+          con la estrategia para el logro de los objetivos de las organizaciones
+          en las que interviene, lo cual le permite tomar decisiones en
+          contextos complejos, dinámicos e inciertos.
+        </p>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <h2 class="section-title">Formación académica</h2>
+      <div class="card">
+        <h3>Administración Tecnológica</h3>
+        <p>Institución Universitaria ITM</p>
+        <p>Sexto semestre</p>
+      </div>
+    </section>
+
+    <section id="certificados">
+      <h2 class="section-title">Certificados</h2>
+
+      <div class="certificate-grid">
+        <div class="card">
+          <h3>Bachiller</h3>
+          <p>Institución: Rosalia Suarez</p>
+        </div>
+
+        <div class="card">
+          <h3>Tecnología</h3>
+          <p>Tecnóloga en Gestión Administrativa</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <h2 class="section-title">Experiencia laboral</h2>
+      <div class="card">
+        <h3>Auxiliar de compras</h3>
+        <p>
+          Experiencia en actividades relacionadas con el área de compras y
+          apoyo a los procesos administrativos.
+        </p>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2 class="section-title">Mis proyectos</h2>
+      <div class="card">
+        <p>
+          Planeo obtener otra titulación con una especialización de gerencial
+          comercial, adicionalmente quiero ser mamá y obtener el vehiculo de
+          mis sueños.
+        </p>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2 class="section-title">Habilidades</h2>
+      <ul class="skills-list">
+        <li>Organización</li>
+        <li>Planeación</li>
+        <li>Trabajo en equipo</li>
+        <li>Gestión administrativa</li>
+        <li>Gestión del conocimiento</li>
+        <li>Tecnología e innovación</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2 class="section-title">Contacto y redes sociales</h2>
+
+      <div class="two-columns">
+        <div class="card">
+          <h3>Información de contacto</h3>
+          <p><strong>Correo:</strong> nataliacardona319194@correo.itm.edu.co</p>
+          <p><strong>Teléfono:</strong> 3106018534</p>
+        </div>
+
+        <div class="card">
+          <h3>Instagram</h3>
+          <p>Conoce más sobre mí en mi perfil de Instagram.</p>
+          <a
+            class="social-link"
+            href="https://www.instagram.com/natalia.cardo12/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @natalia.cardo12
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Natalia Cardona. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const photoUpload = document.getElementById("photo-upload");
+    const profilePhoto = document.getElementById("profile-photo");
+
+    photoUpload.addEventListener("change", function () {
+      const archivo = this.files[0];
+
+      if (archivo && archivo.type.startsWith("image/")) {
+        const lector = new FileReader();
+
+        lector.onload = function (evento) {
+          profilePhoto.src = evento.target.result;
+        };
+
+        lector.readAsDataURL(archivo);
+      }
+    });
+
+    function descargarPDF() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
